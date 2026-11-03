@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+
+# Data the app generates at runtime
+tasks.json
+
+# Local archives and editor settings
+*.rar
+*.zip
+.vscode/
