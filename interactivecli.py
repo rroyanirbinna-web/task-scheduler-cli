@@ -49,7 +49,7 @@ def handle_add(manager, args):
     if getattr(args, "deadline", None):
         try:
             deadline = datetime.strptime(args.deadline, "%Y-%m-%d")
-            if deadline < datetime.now():
+            if deadline.date() < datetime.now().date():
                 print("Error: Deadline cannot be set in the past!")
                 return
         except ValueError:

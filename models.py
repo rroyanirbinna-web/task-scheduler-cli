@@ -65,7 +65,7 @@ class Task(TaskInterface, TagMixin):
     def deadline(self, new_deadline):
         if not isinstance(new_deadline, datetime):
             raise ValueError("Deadline must be a valid datetime object")
-        if new_deadline < datetime.now():
+        if new_deadline.date() < datetime.now().date():
             raise ValueError("Deadline cannot be set in the past! ")
         self._deadline = new_deadline
 
@@ -75,7 +75,7 @@ class Task(TaskInterface, TagMixin):
 
     @property
     def is_overdue(self):
-        return datetime.now() > self.deadline
+        return datetime.now().date() > self.deadline.date()
 
     def __eq__(self, other):
         if not isinstance(other, Task):
