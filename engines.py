@@ -111,7 +111,7 @@ class Taskstatsdashboard:
         general_stats = {"Total Tasks": total, "Completion Rate": f"{completion_rate:.2%}",
                          "Total Overdue": len(overdue_tasks), }
         timing_stats = {"Total Days Work": sum(days_remaining), "Average Days Remaining": f"{average_days:.1f}", "Maximum Days Remaining": max(
-            days_remaining) if days_remaining else 0, "Minimum Days Remaining": min(days_remaining) if days_remaining else 0, "Median Days": round(median_days), "Median Days": round(median_days), "Mode Days": mode_days}
+            days_remaining) if days_remaining else 0, "Minimum Days Remaining": min(days_remaining) if days_remaining else 0, "Median Days": round(median_days), "Mode Days": mode_days}
 
         final_dashboard = general_stats | timing_stats | {
             "Top category": top_category}
