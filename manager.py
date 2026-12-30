@@ -121,7 +121,7 @@ class TaskManager(Undoredomixin):
             raise ValueError("Both tasks must exist in the manager first ")
 
         if self.create_cycle(task_id, prerequisite_id):
-            raise ValueError("Cannot add dependancy! ")
+            raise ValueError("Cannot add dependency! ")
 
         self.dependencies[task_id].add(prerequisite_id)
 
